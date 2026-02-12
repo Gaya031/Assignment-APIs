@@ -73,111 +73,88 @@ PORT=5000
 DATABASE_URL=postgresql://username:password@localhost:5432/task_db
 JWT_SECRET=your_secret_key
 
-
 Database tables are automatically created when the server starts.
 
-cd frontend
-npm install
-npm start
+## FRONTEND SETUP
+- cd frontend
+- npm install
+- npm start
 
 Frontend runs on http://localhost:3000
 Backend runs on http://localhost:5000
 
-Authentication Flow
+--- 
 
-Register user
 
-Login to receive JWT token
-
-Send JWT in request header:
+## Authentication Flow
+1. Register user
+2. Login to receive JWT token
+3. Send JWT in request header:
 
 Authorization: Bearer <token>
 
+4. Access protected APIs
 
-Access protected APIs
+---
 
-Roles and Permissions
-User
+### Roles and Permissions
+## User
+- Create tasks
+- View own tasks
+- Update own tasks
+- Delete own tasks
 
-Create tasks
+## Admin
+- All user permissions
+- Delete any task
+- Promote users to admin
 
-View own tasks
+---
 
-Update own tasks
-
-Delete own tasks
-
-Admin
-
-All user permissions
-
-Delete any task
-
-Promote users to admin
-
-API Documentation
-
+### API Documentation
 Swagger UI available at:
-
 http://localhost:5000/api-docs
 
-Database Schema
-Users Table
+---
 
-id (UUID)
+### Database Schema
 
-name
+## Users Table
+- id (UUID)
+- name
+- email (unique)
+- password (hashed)
+- role
+- created_at
 
-email (unique)
+## Tasks Table
+- id (UUID)
+- title
+- description
+- user_id (FK → users)
+- created_at
 
-password (hashed)
+---
 
-role
+### Security Practices
 
-created_at
+- Password hashing with bcrypt
+- JWT expiration
+- Role-based authorization
+- Ownership validation
+- Input validation using Zod
+- No sensitive data exposed
 
-Tasks Table
+---
 
-id (UUID)
-
-title
-
-description
-
-user_id (FK → users)
-
-created_at
-
-Security Practices
-
-Password hashing with bcrypt
-
-JWT expiration
-
-Role-based authorization
-
-Ownership validation
-
-Input validation using Zod
-
-No sensitive data exposed
-
-Scalability Notes
-
-Modular architecture for easy feature expansion
-
-Can be split into microservices (auth, tasks)
-
-Redis can be added for caching
-
-Docker-based containerization
-
-Load balancing using NGINX
-
-Horizontal scaling supported
-
-Refresh token mechanism can be added
-
+### Scalability Notes
+- Modular architecture for easy feature expansion
+- Can be split into microservices (auth, tasks)
+- Redis can be added for caching
+- Docker-based containerization
+- Load balancing using NGINX
+- Horizontal scaling supported
+- Refresh token mechanism can be added
 Request logging and rate limiting can be introduced
 
 ```bash
