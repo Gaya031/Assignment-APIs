@@ -1,117 +1,102 @@
-📌 Task Manager API
+# Task Manager API
 
 A scalable REST API with JWT authentication, role-based access control, and task management.
 Includes a minimal React frontend to test and demonstrate protected APIs.
 
-This project is designed with production-style structure, security best practices, and future scalability in mind.
+---
 
-🚀 Tech Stack
-Backend
+## Tech Stack
 
-Node.js
+### Backend
+- Node.js
+- Express.js
+- PostgreSQL
+- JWT Authentication
+- bcrypt
+- Zod
+- Swagger
 
-Express.js
+### Frontend
+- React.js
+- React Router
+- Fetch API
 
-PostgreSQL
+---
 
-JWT Authentication
+## Features
 
-bcrypt (password hashing)
+- User registration and login
+- Password hashing using bcrypt
+- JWT-based authentication
+- Role-based access control (User, Admin)
+- CRUD operations on tasks
+- Ownership-based authorization
+- Centralized error handling
+- Input validation
+- API versioning (`/api/v1`)
+- Auto database initialization
+- Swagger API documentation
+- Basic frontend dashboard
 
-Zod (input validation)
+---
 
-Swagger (API documentation)
+## Project Structure
 
-Frontend
-
-React.js
-
-Fetch API
-
-React Router
-
-✨ Features
-
-User registration and login
-
-Secure password hashing using bcrypt
-
-JWT-based authentication
-
-Role-based access control (User, Admin)
-
-CRUD operations on tasks
-
-Ownership-based authorization
-
-Centralized error handling
-
-Input validation
-
-API versioning (/api/v1)
-
-Auto database initialization
-
-Swagger API documentation
-
-Basic frontend dashboard
-
-📁 Project Structure
 backend/
- ├─ src/
- │   ├─ app.js
- │   ├─ server.js
- │   ├─ config/
- │   │   ├─ db.js
- │   │   └─ initDb.js
- │   ├─ modules/
- │   │   ├─ auth/
- │   │   └─ tasks/
- │   ├─ middlewares/
- │   └─ docs/
- └─ README.md
-
-⚙️ Setup Instructions
-1️⃣ Backend Setup
-cd backend
-npm install
-npm run dev
+├─ src/
+│ ├─ app.js
+│ ├─ server.js
+│ ├─ config/
+│ │ ├─ db.js
+│ │ └─ initDb.js
+│ ├─ modules/
+│ │ ├─ auth/
+│ │ └─ tasks/
+│ ├─ middlewares/
+│ └─ docs/
+└─ README.md
 
 
-Create a .env file:
+---
+
+## Setup Instructions
+
+### Backend Setup
+
+- cd backend
+- npm install
+- npm run dev
+
+## Create a .env file:
 
 PORT=5000
 DATABASE_URL=postgresql://username:password@localhost:5432/task_db
 JWT_SECRET=your_secret_key
 
 
-The database tables are automatically created when the server starts.
+Database tables are automatically created when the server starts.
 
-2️⃣ Frontend Setup
 cd frontend
 npm install
 npm start
 
-
 Frontend runs on http://localhost:3000
 Backend runs on http://localhost:5000
 
-🔐 Authentication Flow
+Authentication Flow
 
-User registers using /auth/register
+Register user
 
-User logs in using /auth/login
+Login to receive JWT token
 
-Server returns a JWT token
-
-Token is sent in Authorization header:
+Send JWT in request header:
 
 Authorization: Bearer <token>
 
 
-Protected routes verify JWT and role
+Access protected APIs
 
-👤 Roles & Permissions
+Roles and Permissions
 User
 
 Create tasks
@@ -130,22 +115,13 @@ Delete any task
 
 Promote users to admin
 
-🧪 API Documentation
+API Documentation
 
 Swagger UI available at:
 
 http://localhost:5000/api-docs
 
-
-Includes:
-
-Auth APIs
-
-Task CRUD APIs
-
-JWT authentication support
-
-🗃️ Database Design
+Database Schema
 Users Table
 
 id (UUID)
@@ -172,50 +148,36 @@ user_id (FK → users)
 
 created_at
 
-🛡️ Security Practices
+Security Practices
 
-Passwords hashed with bcrypt
+Password hashing with bcrypt
 
-JWT token expiration
+JWT expiration
 
-Role-based access control
+Role-based authorization
 
-Ownership checks on resources
+Ownership validation
 
 Input validation using Zod
 
-No sensitive data returned in responses
+No sensitive data exposed
 
-📈 Scalability & Future Improvements
+Scalability Notes
 
-This project is designed to scale with minimal changes.
+Modular architecture for easy feature expansion
 
-Backend Scalability
+Can be split into microservices (auth, tasks)
 
-Split authentication and task services into microservices
+Redis can be added for caching
 
-Add Redis for caching frequently accessed data
+Docker-based containerization
 
-Use database indexing for faster queries
+Load balancing using NGINX
 
-Implement rate limiting to prevent abuse
+Horizontal scaling supported
 
-Deployment & Infrastructure
+Refresh token mechanism can be added
 
-Dockerize backend and frontend
+Request logging and rate limiting can be introduced
 
-Use NGINX as a reverse proxy
-
-Horizontal scaling using load balancers
-
-Deploy on cloud platforms (AWS, GCP, Azure)
-
-Security Enhancements
-
-Refresh token implementation
-
-HTTP-only cookies for JWT
-
-Request logging and monitoring
-
-Role-based audit logs
+```bash
